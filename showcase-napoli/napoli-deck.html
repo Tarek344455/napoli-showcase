@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نابولي × كرخانة — النظام الرقمي والذكاء الاصطناعي</title>
+<style>
+:root{--burgundy:#5E0815;--burgundy-dark:#3D050F;--cream:#FFF6D9;--paper:#FFFDF8;--gold:#C9A227;--gold-light:#E8C766;--ink:#221114;--muted:#6E5A5E;--line:rgba(94,8,21,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1a0a0d;font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 0 60px}
+.slide{position:relative;width:1280px;height:720px;background:var(--paper);overflow:hidden;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);flex:none;direction:rtl}
+.slide.dark{background:linear-gradient(135deg,var(--burgundy-dark),var(--burgundy) 60%,#7a1020);color:var(--cream)}
+.pad{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column}
+.kicker{letter-spacing:.28em;font-size:15px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.dark .kicker{color:var(--gold-light)}
+h1{font-size:62px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h2{font-size:44px;line-height:1.2;font-weight:800;color:var(--burgundy-dark)}
+.dark h2{color:var(--cream)}
+.sub{font-size:21px;line-height:1.75;color:var(--muted);margin-top:14px;max-width:900px}
+.dark .sub{color:rgba(255,246,217,.82)}
+.rule{width:92px;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:3px;margin:16px 0 22px}
+.dark .rule{background:linear-gradient(90deg,var(--gold-light),transparent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.dark .card{background:rgba(255,255,255,.07);border-color:rgba(255,246,217,.18)}
+.card h3{font-size:22px;color:var(--burgundy-dark);margin-bottom:8px}
+.dark .card h3{color:var(--gold-light)}
+.card p{font-size:17px;line-height:1.7;color:#4A383C}
+.dark .card p{color:rgba(255,246,217,.8)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.t-fact{background:#1f6d3a;color:#fff}
+.t-inf{background:#8a6a12;color:#fff}
+.t-prop{background:#5E0815;color:var(--cream)}
+.dark .t-fact{background:#2e9a52}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;line-height:1.55}
+th{font-size:13.5px;letter-spacing:.08em;color:var(--burgundy);font-weight:800}
+.dark th{color:var(--gold-light);border-color:rgba(255,246,217,.18)}
+.dark td{border-color:rgba(255,246,217,.14);color:rgba(255,246,217,.9)}
+.pill{display:inline-block;background:var(--burgundy);color:var(--cream);border-radius:12px;padding:6px 14px;font-size:15px;font-weight:700;margin:4px 0 4px 6px}
+.pill.gold{background:var(--gold);color:var(--burgundy-dark)}
+.num{font-size:44px;font-weight:800;color:var(--gold);line-height:1}
+.stat small{display:block;font-size:14.5px;color:var(--muted);margin-top:6px;font-weight:600}
+.dark .stat small{color:rgba(255,246,217,.7)}
+.foot{position:absolute;bottom:26px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(110,90,94,.75)}
+.dark .foot{color:rgba(255,246,217,.45)}
+.arches{position:absolute;inset:auto -60px -80px auto;width:520px;height:420px;opacity:.10;background:radial-gradient(circle at 50% 100%,transparent 47%,var(--gold) 48% 50%,transparent 51%) 0 0/130px 160px;pointer-events:none}
+.photo{position:absolute;border-radius:20px;object-fit:cover;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.flow .step{background:rgba(255,255,255,.08);border:1px solid rgba(255,246,217,.18);border-radius:16px;padding:18px 14px;text-align:center}
+.flow .step b{display:block;font-size:19px;color:var(--gold-light);margin-bottom:8px}
+.flow .step span{font-size:15px;line-height:1.6;color:rgba(255,246,217,.82)}
+.flow .step em{display:block;font-style:normal;font-size:12.5px;color:rgba(255,246,217,.5);margin-top:10px}
+.big{font-size:30px;line-height:1.5;font-weight:700;color:var(--burgundy-dark);max-width:1000px}
+.dark .big{color:var(--cream)}
+.listline{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:19px;line-height:1.65}
+.listline i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:11px}
+.small-note{font-size:14px;color:var(--muted);margin-top:auto;line-height:1.6}
+.dark .small-note{color:rgba(255,246,217,.6)}
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.chat{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+.label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+.dark .label{color:rgba(255,246,217,.62)}
+.msg{display:flex;flex-direction:column;gap:10px}
+.bubble{padding:13px 16px;border-radius:18px;font-size:16.5px;line-height:1.7}
+.guest{background:#fff;border:1px solid var(--line);color:#2a1a1c;border-top-right-radius:6px}
+.bot{background:linear-gradient(135deg,#5E0815,#7a1020);color:#FFF6D9;border-top-left-radius:6px}
+.dark .card .small-note{margin-top:12px}
+@page{size:1280px 720px;margin:0}
+.s6 .card{padding:15px 17px}
+.s6 .card h3{font-size:18.5px;margin-bottom:6px}
+.s6 .card p{font-size:15px;line-height:1.55}
+.s6 .grid3{margin-top:12px;gap:12px}
+.s6 .grid2{margin-top:14px;gap:14px}
+.s9 .card{padding:18px 20px}
+.s9 .card h3{font-size:21px}
+.s9 .card p{font-size:16px;line-height:1.6}
+.s9 h2{font-size:40px}
+.s13 .card{padding:18px 20px}
+.s13 .card p{font-size:16px;line-height:1.6}
+.s16 h2{font-size:40px}
+.s16 .card{padding:18px 20px}
+.s16 .card p{font-size:16px;line-height:1.6}
+@media print{
+  html,body{background:#fff}
+  .deck{gap:0;padding:0}
+  .slide{border-radius:0;box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;transform:none!important;margin:0!important}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide dark">
+  <div class="arches"></div>
+  <div class="pad">
+    <div class="kicker">KARKHANA × NAPOLI · KAFR EL-SHEIKH</div>
+    <h1 style="font-size:56px">نابولي<br><span style="font-size:38px;color:var(--gold-light)">نظام رقمي واحد، من الاكتشاف إلى الطلب</span></h1>
+    <div class="rule"></div>
+    <p class="sub">موقع واحد، منيو واحد، وطبقة ذكاء اصطناعي تخدم ضيوفكم — تصميم ومساندة تقنية فقط، بلا تدخل في إدارة المطعم أو تشغيله.</p>
+    <div style="display:flex;gap:32px;margin-top:38px;flex-wrap:wrap">
+      <div class="stat"><span class="num">2015</span><small>بداية الحكاية</small></div>
+      <div class="stat"><span class="num">219</span><small>صنفًا ومشروبًا في 12 قسمًا</small></div>
+      <div class="stat"><span class="num">2</span><small>فرعان: دوران 47 · Area 51</small></div>
+      <div class="stat"><span class="num">4.0</span><small>تقييم Google من 833 مراجعة</small></div>
+    </div>
+    <div class="foot"><span>عرض خاص — 2026-12-19</span><span>عرض النظام الرقمي</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">WHY THIS DECK</div>
+    <h2>نظام يخدم نابولي — بلا تدخل في التشغيل</h2>
+    <div class="rule"></div>
+    <p class="big">نحن نصمم النظام الرقمي ونسانده تقنيًا، وأنتم تستخدمونه كما يناسبكم: لا صلاحيات إدارية، ولا تغيير في الصالة أو الفريق.</p>
+    <div class="grid3">
+      <div class="card"><span class="tag t-fact">ما نعرفه</span><h3>واقع نابولي اليوم</h3><p>هوية كلاسيكية إيطالية، تاريخ منذ 2015، 219 صنفًا في 12 قسمًا، فرعان، وسمعة 4.0 من 833 مراجعة.</p></div>
+      <div class="card"><span class="tag t-inf">ما نراه</span><h3>الحضور مبعثر</h3><p>الطلب والسمعة موجودان، لكن الهوية والمنيو موزعان بين PDF وLinktree وقنوات متفرقة، والرحلة لا تنتهي بقرار واضح.</p></div>
+      <div class="card"><span class="tag t-prop">ما نقدمه</span><h3>منظومة متكاملة</h3><p>موقع موحد، مصدر منيو واحد، طبقة ذكاء اصطناعي تخدم الضيوف، وقياس تقني — بخطوات قابلة للتوقف عند أي مرحلة.</p></div>
+    </div>
+    <div class="foot"><span>كل بند في هذا العرض مصنّف: حقيقة / استنتاج / مقترح</span><span dir="ltr">2 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">THE HOUSE</div>
+    <h2>نابولي كما نفهمها</h2>
+    <div class="rule"></div>
+    <div class="grid2" style="grid-template-columns:1.15fr .85fr">
+      <div>
+        <table>
+          <tr><th>البند</th><th>المعلومة</th><th>النوع</th></tr>
+          <tr><td>الهوية</td><td>مطبخ إيطالي كلاسيكي — بيتزا، باستا، جريل، سي فود، فطار، كافيه وحلويات</td><td><span class="tag t-fact">حقيقة</span></td></tr>
+          <tr><td>التاريخ</td><td>تأسس 2015 — «Slice of Italy»</td><td><span class="tag t-fact">حقيقة</span></td></tr>
+          <tr><td>الحجم</td><td>219 صنفًا ومشروبًا في 12 قسمًا</td><td><span class="tag t-fact">حقيقة</span></td></tr>
+          <tr><td>الفرعان</td><td>دوران 47 (الأصلي) · Area 51 بجوار نادي ماتريكس — اسم Area 51 وعلاقة الوجهة بانتظار تأكيد المالك</td><td><span class="tag t-prop">بانتظار تأكيد</span></td></tr>
+          <tr><td>المرحلة</td><td>الفرع الثاني في Soft Opening — بلا Menu Book مطبوع بعد</td><td><span class="tag t-fact">حقيقة</span></td></tr>
+          <tr><td>الطابع</td><td>كلاسيكي هادئ يقدر «الخدمة على الترابيزة» — لا هوية ترندية سريعة</td><td><span class="tag t-inf">استنتاج</span></td></tr>
+        </table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+        <div class="card"><h3>الفرع الأول — دوران 47</h3><p>البيت الأصلي: المنيو الكامل وقهوة متأخرة.</p></div>
+        <div class="card"><h3>الفرع الثاني — Area 51</h3><p>داخل وجهة (مول/فود كورت) في شارع الاستاد بجوار نادي ماتريكس. الاسم الرسمي وعلاقة الوجهة بانتظار تأكيد المالك.</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>المصادر: منيو ديسمبر 2026 · شهادة طارق الميدانية · مصادر عامة</span><span dir="ltr">3 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">CURRENT DIGITAL STATE</div>
+    <h2>الوضع الرقمي الحالي</h2>
+    <div class="rule"></div>
+    <table>
+      <tr><th>القناة</th><th>ما هو موجود فعلًا</th><th>الفجوة</th></tr>
+      <tr><td>Google Maps</td><td>4.0 من 5 · 833 مراجعة عامة · هاتف وساعات مدرجة</td><td>العنوان والاسم والساعات غير متسقة مع بقية القنوات</td></tr>
+      <tr><td>Talabat</td><td>قائمة عليها خصم نحو 10% · توصيل داخل نطاق محدود</td><td>الهامش والبيانات والعلاقة مع العميل تذهب للوسيط</td></tr>
+      <tr><td>الموقع الرسمي</td><td>لا يوجد موقع رسمي</td><td>لا مساحة تجمع الهوية والمنيو والفرعين</td></tr>
+      <tr><td>المنيو الرقمي</td><td>QR ← Linktree ← ملف PDF</td><td>تجربة تصفح غير مرضية · المنيو ليس مصدرًا واحدًا</td></tr>
+      <tr><td>فيسبوك</td><td>صفحة نشطة · منشورات الفرع الجديد</td><td>نص الفروع قديم · لا مسار واضح للطلب</td></tr>
+      <tr><td>واتساب</td><td>الأرقام موجودة</td><td>لا قناة طلب منظمة · لا رد موثق بوقت</td></tr>
+    </table>
+    <div class="foot"><span>حقائق من مصادر عامة — تفاصيل التحقق في تقرير المرحلة الأولى</span><span dir="ltr">4 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="pad">
+    <div class="kicker">THE OPPORTUNITY</div>
+    <h2>الفكرة: مسار واحد من الاكتشاف إلى الطلب</h2>
+    <div class="rule"></div>
+    <p class="sub">العميل اليوم يتنقل بين قنوات متفرقة. التصور أن تصبح رحلته واحدة، مهما بدأ من مكان.</p>
+    <div class="flow">
+      <div class="step"><b>1</b><span>يكتشف نابولي على Google أو إنستغرام</span><em>اكتشاف</em></div>
+      <div class="step"><b>2</b><span>يفتح الموقع أو المنيو ويجد الهوية والمنيو</span><em>فهم</em></div>
+      <div class="step"><b>3</b><span>يختار الفرع ويشوف الطريق والمواعيد</span><em>قرار</em></div>
+      <div class="step"><b>4</b><span>يراسل على واتساب أو يحجز طاولة</span><em>تواصل</em></div>
+      <div class="step"><b>5</b><span>يطلب أو يزور — والتجربة تعيده</span><em>تكرار</em></div>
+    </div>
+    <div class="grid2" style="margin-top:30px">
+      <div class="card"><h3>ما يحلّه هذا</h3><p>تشتت الاسم والساعات والأسعار، وضعف المنيو على الموبايل، وغياب قناة طلب مباشرة.</p></div>
+      <div class="card"><h3>ما لا يفعله</h3><p>لا يغيّر تشغيل الصالة، ولا يفرض تكنولوجيا على العميل الجالس على الترابيزة.</p></div>
+    </div>
+    <div class="foot"><span>تصور — يُنفذ فقط بعد موافقة المالك</span><span dir="ltr">5 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide s6">
+  <div class="pad">
+    <div class="kicker">SITE STRUCTURE</div>
+    <h2>تصور الموقع — خمس صفحات</h2>
+    <div class="rule"></div>
+    <div class="grid3" style="grid-template-columns:repeat(5,1fr);gap:14px">
+      <div class="card"><h3>Home</h3><p>الهوية في أول شاشة، والأرقام الصادقة، ومدخل مباشر للمنيو والحجز.</p></div>
+      <div class="card"><h3>Menu</h3><p>منيو منظّم بالبحث والأقسام، مع مصدر واضح للأسعار وتاريخه.</p></div>
+      <div class="card"><h3>Branches</h3><p>الفرعان: العنوان، الهاتف، الخريطة، وزر واتساب لكل فرع.</p></div>
+      <div class="card"><h3>About Napoli</h3><p>الحكاية منذ 2015 والهوية الكلاسيكية — بلا مبالغة.</p></div>
+      <div class="card"><h3>Contact &amp; Order</h3><p>الحجز والطلب عبر واتساب، والهاتف، ووسائل التواصل.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:26px">
+      <div class="card"><span class="tag t-fact">جاهز</span><h3>النموذج الحالي يعرض هذا كله</h3><p>يعمل على الموبايل أولًا، مع منيو 219 صنفًا، بحث، فلاتر، معرض صور، وخرائط للفرعين.</p></div>
+      <div class="card"><span class="tag t-prop">مقترح</span><h3>ما نضيفه بعد الاعتماد</h3><p>مصدر منيو واحد يغذي الموقع والـ QR والـ Menu Book، وطبقة ذكاء اصطناعي فوق نفس البيانات.</p></div>
+    </div>
+    <div class="foot"><span>الهيكل اقتراح قابل للتعديل — لا يُعتبر متفقًا عليه</span><span dir="ltr">6 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">TWO BRANCHES, ONE BRAND</div>
+    <h2>كيف يخدم الموقع الفرعين؟</h2>
+    <div class="rule"></div>
+    <p class="big">هوية واحدة، عنوانان. الموقع لا يسوّق فرعًا على حساب الآخر، ولا يخلق تجربة منفصلة.</p>
+    <div class="grid2">
+      <div class="card"><h3>اتساق تجربة العلامة</h3><p>نفس الشعار، نفس اللغة، نفس الأسعار المعلنة، ونفس وصف المنيو — والمختلف هو العنوان وساعات الفرع.</p></div>
+      <div class="card"><h3>توجيه بلا التباس</h3><p>زر واتساب لكل فرع، ورابط خريطة لكل فرع، ورقم هاتف واضح. لا رقم عام يضيع بين الفرعين.</p></div>
+      <div class="card"><h3>الفرع الأول: البيت عندنا</h3><p>دوران 47 يحمل المنيو الكامل والحكاية منذ 2015.</p></div>
+      <div class="card"><h3>الفرع الثاني: تجربة الوجهة</h3><p>Area 51 يُعرض كتجربة «داخل وجهة» — بانتظار تأكيد الاسم الرسمي وعلاقة الوجهة.</p></div>
+    </div>
+    <div class="foot"><span>فكرة مسار موحد للفرعين — تحتاج تأكيد المالك</span><span dir="ltr">7 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="pad">
+    <div class="kicker">WHAT IS READY</div>
+    <h2>ما هو جاهز للعرض الآن</h2>
+    <div class="rule"></div>
+    <div class="grid3">
+      <div class="card"><h3>Mobile-first</h3><p>تجربة مبنية للهاتف أولًا: تحميل خفيف، وصور بنحو سُدس حجمها الأصلي.</p></div>
+      <div class="card"><h3>منيو منظّم</h3><p>219 صنفًا في 12 قسمًا، بحث وفلاتر، و18 صنفًا موسومًا كصنف مميز.</p></div>
+      <div class="card"><h3>فرعان بوضوح</h3><p>عنوان وهاتف وخريطة لكل فرع، وواتساب مباشر.</p></div>
+      <div class="card"><h3>هوية كلاسيكية</h3><p>عنابي وذهبي وكريمي — امتداد لِهوية المطعم لا بديل عنها.</p></div>
+      <div class="card"><h3>طلب عبر واتساب</h3><p>ملخص الطلب يُبنى تلقائيًا ويرسل للواتساب — بلا نظام دفع أو خادم.</p></div>
+      <div class="card"><h3>بلا أرقام مُختلقة</h3><p>التقييم المذكور هو تقييم Google الحقيقي (4.0 · 833 مراجعة).</p></div>
+    </div>
+    <div class="foot"><span>النموذج الحالي — قابل للتعديل قبل أي إطلاق</span><span dir="ltr">8 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide s9">
+  <div class="pad">
+    <div class="kicker">AI LAYER · THE MENU COMES ALIVE</div>
+    <h2>طبقة الذكاء الاصطناعي: من 219 صنفًا إلى مساعد يفهم الضيوف</h2>
+    <div class="rule"></div>
+    <div class="grid2" style="gap:16px">
+      <div class="card"><span class="tag t-prop">داخل الموقع وواتساب</span><h3>مساعد منيو 24/7</h3><p>يفهم العربية والإنجليزية، يبحث في 219 صنفًا و12 قسمًا، يرتّب حسب المزاج أو الميزانية أو النوع، ويجهّز ملخص الطلب لإرساله على واتساب.</p></div>
+      <div class="card"><span class="tag t-prop">مصدر واحد</span><h3>أجوبة دقيقة لا تخترع</h3><p>يجيب عن المواعيد والفروع والأصناف والأسعار من بيانات معتمدة فقط. أي سؤال غير مؤكد أو خارج المنيو ينتقل للفريق برد مهذب.</p></div>
+      <div class="card"><span class="tag t-prop">بموافقة المالك</span><h3>محرك محتوى مساعد</h3><p>يحوّل تحديثات المنيو والمواسم والأصناف المميزة إلى مسودات منشورات وردود جاهزة — الموافقة والنشر بيدكم دائمًا.</p></div>
+      <div class="card"><span class="tag t-prop">قياس تقني</span><h3>قراءة لما يطلبه الضيوف</h3><p>أكثر الأصناف بحثًا، والأسئلة المتكررة، والفجوات في وصف المنيو — تقارير تقنية بلا بيانات شخصية وبلا تدخل في التشغيل.</p></div>
+    </div>
+    <div class="foot"><span>الذكاء الاصطناعي طبقة داخل النظام — لا يغيّر عمليات الصالة ولا يتخذ قرارات إدارية</span><span dir="ltr">9 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="pad">
+    <div class="kicker">AI IN ACTION</div>
+    <h2>شكل التجربة: سؤال بالعامية… ورد من المنيو المعتمد</h2>
+    <div class="rule"></div>
+    <div class="chat">
+      <div class="card" style="padding:20px 22px">
+        <div class="label">ضيف — عربي</div>
+        <div class="msg">
+          <div class="bubble guest">عايز حاجة خفيفة وسريعة في حدود 200 جنيه.</div>
+          <div class="bubble bot">أقترح لك <b>Margarita Pizza</b> بـ 130 جنيه (مارجريتا بيتزا — صنف مميز) ومعاها <b>Soft Drink</b> بـ 40 جنيه. الإجمالي 170 جنيه. تحب أجهّز لك ملخص الطلب على واتساب؟</div>
+        </div>
+        <p class="small-note">الردود مبنية على اسم الصنف وسعره من المنيو المعتمد؛ أي طلب خاص أو تغيير يحوّلك للفريق.</p>
+      </div>
+      <div class="card" style="padding:20px 22px">
+        <div class="label">Guest — English</div>
+        <div class="msg">
+          <div class="bubble guest">What do you recommend for breakfast?</div>
+          <div class="bubble bot">If you want the house signature, try <b>Napoli Breakfast</b> — 175 EGP, the signature morning platter with toast, herbed potatoes &amp; green salad. Shall I prepare your WhatsApp order summary for Dawaran 47 or Area 51?</div>
+        </div>
+        <p class="small-note">نفس المنيو، لغة مختلفة — والفرع يُحدَّد بسؤال واحد قبل تجهيز الرسالة.</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:18px">سؤالان فقط لكل ضيف لتصل التوصية لشيء مفيد — ثم يكمل الضيف على واتساب مع الفرع الصحيح.</p>
+    <div class="foot"><span>نموذج توضيحي للشكل — الأسعار من منيو ديسمبر 2026 وقابلة للتغيير المعلن</span><span dir="ltr">10 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">AI WITH GUARDRAILS</div>
+    <h2>ذكاء اصطناعي آمن: محدود بالمصدر، واضح الحدود</h2>
+    <div class="rule"></div>
+    <div class="flow3">
+      <div class="card"><h3>1 · السؤال</h3><p>الضيف يسأل بالعربية أو الإنجليزية، من الموقع أو واتساب.</p></div>
+      <div class="card"><h3>2 · المصدر</h3><p>النظام يبحث في المنيو الرسمي وبيانات الفرعين المعتمدة فقط.</p></div>
+      <div class="card"><h3>3 · الجواب والتحويل</h3><p>رد مختصر أو ملخص طلب؛ أي شيء غير مؤكد ينتقل لموظف بشري.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h3>خطوط حمراء</h3><p>لا يخترع أصنافًا أو أسعارًا؛ لا وعود توصيل أو حجز أو خصم؛ لا يطلب بطاقات أو بيانات شخصية؛ لا ينفذ أي تغيير في المنيو أو التشغيل.</p></div>
+      <div class="card"><h3>تحكم ومراجعة</h3><p>تحديث المنيو من لوحة واحدة؛ سجل للأسئلة والردود؛ تشغيل تجريبي أولًا ومراجعة الردود ثم توسعه بعد قراركم.</p></div>
+    </div>
+    <div class="foot"><span>الهدف: مساعد يفيد الضيف ويحمي سمعة نابولي — لا بديل عن الفريق ولا كلام مبني على تخمين</span><span dir="ltr">11 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">ROADMAP</div>
+    <h2>مراحل التطوير المستقبلية</h2>
+    <div class="rule"></div>
+    <table>
+      <tr><th>المرحلة</th><th>المخرج</th><th>ما تحتاجه</th><th>الحالة</th></tr>
+      <tr><td>0 — النموذج</td><td>الموقع الحالي للعرض</td><td>لا شيء</td><td><span class="tag t-fact">جاهز</span></td></tr>
+      <tr><td>1 — اعتماد المحتوى</td><td>تصديق الأسعار والمواعيد والفروع من المالك</td><td>قرار المالك</td><td><span class="tag t-prop">بانتظار</span></td></tr>
+      <tr><td>2 — مصدر منيو واحد</td><td>بيانات منيو واحدة تغذي الموقع والـ QR والـ Menu Book</td><td>توحيد المنيو</td><td><span class="tag t-prop">مقترح</span></td></tr>
+      <tr><td>3 — مساعد AI تجريبي</td><td>مساعد منيو على الموقع وواتساب بأجوبة من المنيو المعتمد</td><td>اعتماد البيانات</td><td><span class="tag t-prop">بعد المرحلة 2</span></td></tr>
+      <tr><td>4 — قراءة Apex</td><td>تقرير أسبوعي بسيط للاستخدام الداخلي</td><td>صلاحية اطلاع</td><td><span class="tag t-inf">اختياري</span></td></tr>
+      <tr><td>5 — توسع AI والأتمتة</td><td>محتوى مساعد وتقارير أوسع بعد قياس النتائج</td><td>ثبوت الحاجة</td><td><span class="tag t-inf">لاحقًا</span></td></tr>
+    </table>
+    <p class="small-note">لا مرحلة تُنفذ قبل موافقة المالك. الترتيب قابل للتغيير بحسب أولوياته.</p>
+    <div class="foot"><span>مراحل — ليست التزامًا ولا وعدًا بمواعيد</span><span dir="ltr">12 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide s13">
+  <div class="pad">
+    <div class="kicker">MEASUREMENT</div>
+    <h2>ما يمكن قياسه بعد التنفيذ</h2>
+    <div class="rule"></div>
+    <p class="big">بلا وعود بأرقام. نحدد خط أساس قبل أي تغيير، ثم نقيس الفرق.</p>
+    <div class="grid3">
+      <div class="card"><h3>الوصول</h3><p>عدد زيارات الموقع، والصفحات الأكثر فتحًا، ونسبة الدخول من الموبايل.</p></div>
+      <div class="card"><h3>الطلب</h3><p>عدد محادثات واتساب، وعدد تفاعلات مساعد المنيو، والطلبات المكتملة من الموقع.</p></div>
+      <div class="card"><h3>الدقة</h3><p>هل بيانات الفرعين والأسعار متطابقة على كل القنوات؟</p></div>
+      <div class="card"><h3>السرعة</h3><p>زمن أول رد من المساعد أو الفريق، وزمن تحديث المنيو.</p></div>
+      <div class="card"><h3>التحويل للفريق</h3><p>نسبة أسئلة المساعد التي احتاجت موظفًا، وسبب التحويل.</p></div>
+      <div class="card"><h3>الرضا</h3><p>تغير متوسط تقييم Google وعدد المراجعات الجديدة.</p></div>
+    </div>
+    <div class="foot"><span>مؤشرات — تُختار بعد الاتفاق على الهدف</span><span dir="ltr">13 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="pad">
+    <div class="kicker">SCOPE · TECHNICAL ONLY</div>
+    <h2>نحن نصمم النظام… وأنتم تستخدمونه</h2>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div class="card"><span class="tag t-fact">نطاقنا</span><h3>المنتج الرقمي</h3><p>تصميم وتشغيل الموقع، المنيو الرقمي الموحد، طبقة الذكاء الاصطناعي، الربط التقني، والقياس — بمخرجات واضحة واختبار قبل كل خطوة.</p></div>
+      <div class="card"><span class="tag t-fact">خارج نطاقنا</span><h3>الإدارة والتشغيل</h3><p>لا صلاحيات إدارية، لا تغيير في الصالة أو الفريق أو الكاشير، ولا تدخل في قرارات المطعم أو أسعاره. القرار والاستخدام بيدكم.</p></div>
+    </div>
+    <p class="sub" style="margin-top:26px">الفصل يحمي الطرفين: النظام أداة تخدمكم مهما تغيّر الفريق، ولا يربط تشغيل المطعم بأي شخص أو شركة.</p>
+    <div class="foot"><span>حدود واضحة — تقنية فقط</span><span dir="ltr">14 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">WHAT WE NEED</div>
+    <h2>ما نحتاجه منكم</h2>
+    <div class="rule"></div>
+    <div class="grid2" style="grid-template-columns:1.05fr .95fr">
+      <div>
+        <table>
+          <tr><th>السؤال</th><th>لماذا يهم</th></tr>
+          <tr><td>أولوية السنة القادمة: سمعة، ربحية، أم توسع؟</td><td>تحدد ترتيب المراحل</td></tr>
+          <tr><td>موعد الافتتاح الرسمي المستهدف</td><td>يحدد إيقاع العمل</td></tr>
+          <tr><td>من يملك اعتماد الأسعار والمنيو والتغييرات؟</td><td>يحدد من نراجع معه</td></tr>
+          <tr><td>هل تتاح قراءة تقارير Apex؟</td><td>يحدد إمكانية التقرير الأسبوعي</td></tr>
+          <tr><td>ما رقم واتساب الرسمي لكل فرع؟</td><td>يحدد مسار الطلب لكل فرع</td></tr>
+        </table>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+        <span class="tag t-prop">الخطوة التالية</span>
+        <h3>ثلاثة أشياء فقط منكم</h3>
+        <p>اعتماد الأسعار والمواعيد الرسمية، تحديد اسم الفرع الثاني، وتحديد رقم واتساب رسمي لكل فرع — ثم نتولى نحن الباقي تقنيًا.</p>
+        <div style="margin-top:14px">
+          <span class="pill gold">قرار واحد</span>
+          <span class="pill">بلا تدخل في التشغيل</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>لا شيء يُنشر قبل موافقة المالك</span><span dir="ltr">15 / 16</span></div>
+  </div>
+</section>
+
+<section class="slide s16">
+  <div class="pad">
+    <div class="kicker">THE OFFER · START SMALL, SEE IT WORK</div>
+    <h2>عرض الإطلاق التجريبي: خطوة صغيرة، نتيجة تشوفها بعينك</h2>
+    <div class="rule"></div>
+    <div class="flow3">
+      <div class="card"><span class="tag t-fact">1 — اليوم</span><h3>اعتماد المحتوى</h3><p>مراجعة سريعة للأسعار والمواعيد واسم الفرع الثاني من المنيو الرسمي. لا تجهيز من الفريق ولا تغيير في الصالة.</p></div>
+      <div class="card"><span class="tag t-prop">2 — بعد الاعتماد</span><h3>تشغيل النسخة + المساعد</h3><p>KARKHANA تتولى الإعداد التقني بالكامل: الموقع، مساعد المنيو، ومسار واتساب للفرعين — ثم اختبار قبلكم.</p></div>
+      <div class="card"><span class="tag t-inf">3 — بعد 30 يوم</span><h3>قرار بالأرقام</h3><p>نراجع معكم مؤشرات الاستخدام والأسئلة والردود. نكمل ونوسّع، أو نتوقف — القرار لكم.</p></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">
+      <span class="pill">بلا تغيير في التشغيل</span>
+      <span class="pill">اختبار قبل الاعتماد</span>
+      <span class="pill">تسليم منظم</span>
+      <span class="pill gold">بياناتكم وهوية نابولي ملككم</span>
+    </div>
+    <p class="sub" style="margin-top:16px">التفاصيل التجارية تُكتب في ورقة منفصلة بعد اعتماد النطاق — قبل أي التزام.</p>
+    <div class="foot"><span>الخطوة الأولى لا تتطلب تغييرًا في التشغيل — فقط موافقة وبيانات صحيحة</span><span dir="ltr">16 / 16</span></div>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+  var deck=document.getElementById("deck");
+  function fit(){
+    var w=document.documentElement.clientWidth-24;
+    var s=Math.min(1,w/1280);
+    Array.prototype.forEach.call(deck.children,function(el){
+      el.style.transform="scale("+s+")";
+      el.style.transformOrigin="top center";
+      el.style.marginBottom=(720*s-720+18)+"px";
+    });
+  }
+  window.addEventListener("resize",fit);
+  fit();
+})();
+</script>
+</body>
+</html>
